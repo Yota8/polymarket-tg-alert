@@ -1,0 +1,29 @@
+name: Radon Complexity Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  radon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Radon
+        run: pip install radon
+
+      - name: Compute cyclomatic complexity
+        run: radon cc poly_monitor.py tools/ -s -a
+
+      - name: Compute maintainability index
+        run: radon mi poly_monitor.py tools/ -s
